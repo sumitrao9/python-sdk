@@ -65,8 +65,9 @@ assigned to their author are closed automatically.
 
 ## Testing
 
-- When writing or reviewing tests, conform to `.claude/skills/test-quality/SKILL.md`
-  — it defines the bar for naming, abstraction level, assertions, and determinism.
+- When writing or reviewing tests: names describe the behaviour under test, one
+  abstraction level per test, assertions on outcomes rather than on implementation
+  details, and no wall-clock sleeps — fake the clock or poll a condition.
 - Framework: `uv run --frozen pytest`
 - Async testing: use anyio, not asyncio
 - Do not use `Test` prefixed classes — write plain top-level `test_*` functions.
