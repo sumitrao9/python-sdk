@@ -1,192 +1,162 @@
-# Contributing
+# Contributing to Sumit Yadav's Projects
 
-Thank you for your interest in contributing to the MCP Python SDK! This document provides guidelines and instructions for contributing.
+Thank you for your interest in contributing! This guide applies to all repositories under `github.com/sumitrao9`.
 
-## Before You Start
+## License & Contribution Terms
 
-> [!IMPORTANT]
-> **The most useful contribution is a good issue.** Pull requests from outside the maintainer team are only reviewed when a maintainer has assigned you the linked issue, and others are closed automatically. The rest of this section explains why, and what we'd love help with.
+All repositories use the **ADBLOCK-SYSTEM PROPRIETARY LICENSE** (see `LICENSE` file). By contributing, you agree that your contributions will be licensed under the same terms. You retain copyright to your contributions but grant Sumit Yadav a perpetual, irrevocable, worldwide, royalty-free license to use, modify, distribute, and sublicense your contributions.
 
-### Why Issues Rather Than Pull Requests
+## Getting Started
 
-This SDK is looked after by a very small team with limited time for review. Now that coding agents can turn any open issue into a plausible-looking pull request within hours, we receive far more PRs than we could ever read carefully — and reviewing a PR properly still takes as long as it always did. When an issue is well described, it's usually quicker for a maintainer, with tooling that already knows this codebase and its conventions, to write a fix that fits than to review and reshape someone else's.
+### Prerequisites
 
-What we can't produce ourselves is your context: what you were trying to do, what you expected, a minimal reproduction, the environment it breaks in, the constraint we hadn't considered. That's the valuable part, and it's what a good issue carries — so that's what we ask for first.
+- **Git**
+- **Node.js 20+** (for TypeScript/JS projects)
+- **Python 3.10+** (for Python projects)
+- **UV** (modern Python package manager) — `pip install uv`
+- **Docker** (for projects with Docker support)
 
-### How Pull Requests Get In
-
-A PR from someone outside the maintainer team stays open when both of these hold:
-
-1. Its description links an open issue in this repository with a closing keyword (`Fixes #123`, `Closes #123`, `Resolves #123`).
-2. A maintainer has assigned that issue to you, or the issue carries the [`help wanted`](https://github.com/modelcontextprotocol/python-sdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) label (which means we'd welcome a PR for it from anyone).
-
-Otherwise a bot labels the PR `missing-issue-link`, leaves a comment explaining this, and closes it. If that happens to yours, there's no need to open a new one: it reopens automatically as soon as a maintainer assigns you the issue, or when you edit the description to link one that qualifies. While it's closed, push updates as new commits rather than force-pushing, since GitHub can't reopen a PR whose branch has been rewritten. This applies to small fixes like typos too — for those, an issue pointing at the problem is all we need.
-
-Whether to assign an issue, and to whom, is a [maintainer](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/MAINTAINERS.md#python-sdk) call, and it depends on our capacity at the time as much as on the change itself. Comments that only ask to be assigned don't factor into it, so please skip those (and don't have an agent post them). What does help is engaging with the issue itself: confirming the reproduction, asking about the intended behaviour, or briefly describing the approach you'd take. If you reported the issue and would like to fix it yourself, mention that in the issue — the reporter has first call if we do take an outside PR for it.
-
-### Who We'd Love to Hear From
-
-- **You've hit a real bug.** If you've run into a bug that affects your use case, that's extremely helpful for us to hear about. Talking through why it's a problem for you — rather than just that it is one — helps us both design the right fix and prioritise it, and a minimal reproduction makes it far more likely we can act quickly.
-- **You'd like to learn the codebase or contribute regularly.** You're welcome, with one honest caveat: how much mentoring and review we can offer depends entirely on maintainer capacity, which is very limited at the moment, so replies may be slow and we may not be able to take everything on. The best way to start is by filing and triaging issues well and engaging on existing ones. `good first issue` still needs assignment — we'd like a short conversation first. You can find us in [#python-sdk-dev on the MCP Contributors Discord](https://discord.gg/6CSzBmMkjX).
-- **You maintain another MCP SDK or work on the spec.** Say so on the issue or in #python-sdk-dev; a maintainer can reopen a specific PR past the gate.
-
-### AI-Assisted Contributions
-
-We use AI tooling constantly and have no problem with you using it too. What matters is that a person is accountable for the result:
-
-- **Disclose it.** One line in the PR description, issue, or comment.
-- **Own it.** You can explain the change and the reasoning in your own words, and when a maintainer asks a question the answer comes from you rather than being pasted from a chat window.
-- **Keep a human in the loop.** Issues, PRs, and comments generated by an agent without a person who has actually hit the problem and read the output may be closed without warning. If you have an agent filing PRs against open issues autonomously, please turn it off for this repository.
-- **Keep issues short and factual.** What happened, what you expected, and how to reproduce it.
-
-Undisclosed AI contributions may be closed, and repeated cases can lead to a block from the `modelcontextprotocol` org. The org-wide [AI contribution policy](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AI_POLICY.md) also applies.
-
-### The SDK Is Opinionated
-
-Not every contribution will be accepted, even with a working implementation and an assigned issue. We prioritize maintainability and consistency over adding capabilities. This is at maintainers' discretion.
-
-These always need discussion on an issue before anyone writes code:
-
-- New public APIs or decorators
-- Architectural changes or refactoring
-- Changes that touch multiple modules
-- Features that might require spec changes (these need a [SEP](https://github.com/modelcontextprotocol/modelcontextprotocol) first)
-
-### Issue Labels
-
-| Label | Meaning |
-|-------|---------|
-| [`help wanted`](https://github.com/modelcontextprotocol/python-sdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) | We'd welcome a PR for this from anyone — no assignment needed |
-| [`good first issue`](https://github.com/modelcontextprotocol/python-sdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) | Approachable without deep codebase knowledge; still needs assignment (see above) |
-| [`ready for work`](https://github.com/modelcontextprotocol/python-sdk/issues?q=is%3Aopen+is%3Aissue+label%3A%22ready+for+work%22) | Triaged and queued for a maintainer to pick up (not a call for PRs) |
-| `needs confirmation`, `needs repro`, `needs decision`, `needs design` | Not actionable yet; more information or a maintainer decision is needed first |
-
-## Issue Triage
-
-Every new issue gets a first look from a maintainer within two business days. That first look is the *triage*: it means labeling the issue and deciding whether it is valid and actionable, not fixing it.
-
-The core labels follow the shared [MCP SDK taxonomy](https://modelcontextprotocol.io/community/sdk-tiers#issue-triage-labels) (the repository also carries workflow labels of its own, such as `needs maintainer` and `needs decision`): one **type** (`bug`, `enhancement`, `question`), one **status** (`needs confirmation`, `needs repro`, `ready for work`, `good first issue`, `help wanted`), and — once actionable — one **priority**:
-
-| Label | Meaning | Commitment |
-|-------|---------|------------|
-| `P0` | Critical: core functionality failures (connections, message exchange, tools/resources/prompts) or a High/Critical-severity security issue | resolved within 7 days |
-| `P1` | Significant bug affecting many users | next release |
-| `P2` | Moderate issue or valuable feature request | as capacity allows |
-| `P3` | Nice-to-have or rare edge case | opportunistic |
-
-Security reports do not belong in the issue tracker; [SECURITY.md](SECURITY.md) has the private channel.
-
-## Development Setup
-
-1. Make sure you have Python 3.11+ installed
-2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
-3. Fork the repository
-4. Clone your fork: `git clone https://github.com/YOUR-USERNAME/python-sdk.git`
-5. Install dependencies:
+### General Setup
 
 ```bash
-uv sync --frozen --all-extras --dev
+# Fork the repository on GitHub
+# Clone your fork
+git clone https://github.com/YOUR_USERNAME/REPO_NAME.git
+cd REPO_NAME
+
+# Add upstream remote
+git remote add upstream https://github.com/sumitrao9/REPO_NAME.git
+
+# Create a feature branch
+git checkout -b feature/your-feature-name
 ```
 
-6. Set up pre-commit hooks:
+### Project-Specific Setup
 
-```bash
-uv tool install pre-commit --with pre-commit-uv --force-reinstall
-```
+Each repository has its own setup instructions. Check the project's `README.md` for details:
+- **hound** — Python, Playwright, MCP
+- **zlibrary-mcp** — TypeScript, Python bridge, MCP
+- **clientflow** — Django 5, DRF, PostgreSQL, Docker
+- **job-hunter-os** — FastAPI, React, SQLite
+- **Arix** — Electron, React, TypeScript, SQLite
+- **adblock-system** — Shell, Python
+- **python-sdk** — Python, MCP Protocol
 
 ## Development Workflow
 
-1. Choose the correct branch for your changes:
+### 1. Before You Start
 
-   | Change Type | Target Branch | Example |
-   |-------------|---------------|---------|
-   | New features and fixes for v2 | `main` | New APIs, refactors |
-   | Security fixes for v1 | `v1.x` | Critical patches |
-   | Critical bug fixes for v1 | `v1.x` | Backports of severe bugs |
+- Check existing [Issues](https://github.com/sumitrao9/REPO_NAME/issues) and [Discussions](https://github.com/sumitrao9/REPO_NAME/discussions)
+- For significant changes, open an issue first to discuss the approach
+- Keep changes focused — one logical change per PR
 
-   > **Note:** `main` is the current stable line (v2). The `v1.x` branch is the previous major's maintenance line and receives only security and critical bug fixes.
+### 2. Making Changes
 
-2. Create a new branch from your chosen base branch
+- Follow existing code style and patterns in the repository
+- Write tests for new functionality
+- Update documentation if you change APIs or behavior
+- Run linting and tests before committing
 
-3. Make your changes
+### 3. Commit Messages
 
-4. Ensure tests pass:
+Use [Conventional Commits](https://www.conventionalcommits.org/):
 
-```bash
-uv run pytest
+```
+<type>(<scope>): <subject>
+
+<body>
+
+<footer>
 ```
 
-5. Run type checking:
+**Types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`, `revert`
 
-```bash
-uv run pyright
+**Examples:**
+```
+feat(search): add fuzzy matching for book titles
+fix(api): handle empty search results gracefully
+docs: update setup instructions for UV
+refactor(bridge): extract retry logic into separate module
+test(download): add integration tests for download flow
 ```
 
-6. Run linting:
+### 4. Pull Request Process
 
-```bash
-uv run ruff check .
-uv run ruff format .
-```
+1. Push your branch to your fork
+2. Open a PR against `sumitrao9/REPO_NAME:main` (or `master`)
+3. Fill out the PR template completely
+4. Ensure CI passes (tests, linting, type-checking)
+5. Address review feedback
+6. PR will be merged after approval
 
-7. Update README snippets if you modified `docs_src/` code embedded in the README:
+### 5. Code Review Guidelines
 
-```bash
-uv run scripts/update_readme_snippets.py
-```
-
-8. (Optional) Run pre-commit hooks on all files:
-
-```bash
-pre-commit run --all-files
-```
-
-9. Open a pull request against the branch you started from — see [Pull Requests](#pull-requests); you need to be assigned to the linked issue first
+- Be respectful and constructive
+- Focus on code correctness, maintainability, and consistency
+- Explain reasoning for requested changes
+- Approve when the PR meets quality standards
 
 ## Code Style
 
-- We use `ruff` for linting and formatting
-- Follow PEP 8 style guidelines
-- Add type hints to all functions
-- Include docstrings for public APIs
+### General
+- Follow existing patterns in each repository
+- Use type hints (Python) / TypeScript strict mode
+- Write self-documenting code with clear variable names
+- Add comments for complex logic only
 
-## Documentation and Translations
+### Python Projects
+- **Formatter:** Ruff (`ruff format`)
+- **Linter:** Ruff (`ruff check --fix`)
+- **Type Checker:** `mypy` or `pyright` (where configured)
+- **Test:** pytest
 
-Documentation contributions are English only: the pages under `docs/` are the source of truth, and the translated documentation sites are generated from them, guided by the per-language style guides and glossaries under `i18n/<lang>/`. Never edit the generated pages under `i18n/<lang>/pages/`—the tool can't tell a hand edit from its own output, so the edit persists unchecked, is carried forward into future runs, and hides the real fix. To fix a translation, change that language's `instructions.md` or `glossary.json` (or the English page, if that's where the problem is) and re-run `translate --lang <code> --pages <page> …` for the affected pages; the fix then carries into every future run. See [`i18n/README.md`](i18n/README.md) for the details.
+### TypeScript/JavaScript Projects
+- **Formatter:** Prettier
+- **Linter:** ESLint
+- **Type Checker:** `tsc --noEmit`
+- **Test:** Jest or Vitest
 
-## Pull Requests
+### Commit Hooks
+Most repos use `lint-staged` / `pre-commit` — hooks run automatically on commit.
 
-By the time you open a PR, you should be assigned to the issue it fixes (see [How Pull Requests Get In](#how-pull-requests-get-in)) and the "what" and "why" should already be settled there. This keeps reviews focused on implementation.
+## Testing
 
-- Put `Fixes #<issue>` in the description — the intake gate looks for it.
-- If your PR was auto-closed, there's no need to open another: fix the description or wait to be assigned and it reopens itself. Avoid force-pushing the branch while it's closed.
+- Run the project's test suite before submitting
+- Add tests for new features and bug fixes
+- Aim for meaningful coverage (not just line coverage)
+- Integration tests may require credentials — see project README
 
-### Scope
+## Reporting Issues
 
-Small PRs get reviewed fast. Large PRs sit in the queue.
+Use [GitHub Issues](https://github.com/sumitrao9/REPO_NAME/issues) with:
+- Clear title and description
+- Steps to reproduce
+- Expected vs actual behavior
+- Environment details (OS, Python/Node version, etc.)
+- Relevant logs or screenshots
 
-A few dozen lines can be reviewed in minutes. Hundreds of lines across many files takes real effort and things slip through. If your change is big, break it into smaller PRs or get alignment from a maintainer first.
+## Feature Requests
 
-### What Gets Rejected
+Open an issue with the `enhancement` label describing:
+- The problem you're solving
+- Proposed solution
+- Alternatives considered
+- Willingness to implement
 
-- **No assigned issue**: closed automatically until one is linked, as above
-- **Scope creep**: changes that go beyond what was discussed on the issue
-- **Misalignment**: even well-implemented features may be rejected if they don't fit the SDK's direction
-- **Overengineering**: unnecessary complexity for simple problems
-- **Undisclosed or unreviewed AI output**: see [AI-Assisted Contributions](#ai-assisted-contributions)
+## Security
 
-### Checklist
-
-1. Update documentation as needed
-2. Add tests for new functionality
-3. Ensure CI passes
-4. Address review feedback
-5. Dependency bound changes and new runtime dependencies follow the [Dependency Policy](DEPENDENCY_POLICY.md)
+Report security vulnerabilities per [SECURITY.md](SECURITY.md) — email **sumitrao9991@gmail.com**.
 
 ## Code of Conduct
 
-Please note that this project is released with a [Code of Conduct](CODE_OF_CONDUCT.md). By participating in this project you agree to abide by its terms.
+See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). We follow the Contributor Covenant.
 
-## License
+## Questions?
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+- Open a [Discussion](https://github.com/sumitrao9/REPO_NAME/discussions)
+- Check existing issues and PRs
+- Tag `@sumitrao9` in your issue/PR
+
+---
+
+*This contributing guide applies to all repositories under github.com/sumitrao9. Individual projects may have additional requirements in their own CONTRIBUTING.md.*

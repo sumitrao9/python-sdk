@@ -1,35 +1,64 @@
 # Security Policy
 
-Thank you for helping keep the Model Context Protocol and its ecosystem secure.
-
 ## Supported Versions
 
-| Version                                  | Line                    | Support                                     |
-| ---------------------------------------- | ----------------------- | ------------------------------------------- |
-| 2.x (newest release)                     | current stable (`main`) | bug fixes, security fixes, new features     |
-| 1.x newest release (`v1.x` branch)       | maintenance             | critical bug fixes and security fixes       |
-| older 1.x releases, and all pre-releases | unsupported             | upgrade to the newest 1.x release or to 2.x |
+Only the latest release on the `main`/`master` branch receives security updates.
 
-Only the newest release of a supported line receives fixes, so reproduce against
-it before reporting. If your project depends on `mcp` and is not yet ready for
-2.x, keep a `<2` upper bound on your `mcp` requirement and follow the
-[migration guide](https://py.sdk.modelcontextprotocol.io/migration/) when you
-migrate.
+| Version | Supported          |
+| ------- | ------------------ |
+| Latest  | ✅ Yes             |
+| Older   | ❌ No              |
 
-## Reporting Security Issues
+## Reporting a Vulnerability
 
-If you discover a security vulnerability in this repository, please report it through
-the [GitHub Security Advisory process](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)
-for this repository.
+**Do NOT open a public issue for security vulnerabilities.**
 
-Please **do not** report security vulnerabilities through public GitHub issues, discussions,
-or pull requests.
+Email security issues to: **sumitrao9991@gmail.com**
 
-## What to Include
+Include:
+- Description of the vulnerability
+- Steps to reproduce
+- Potential impact
+- Any suggested fix (optional)
 
-To help us triage and respond quickly, please include:
+We will:
+1. Acknowledge receipt within 48 hours
+2. Assess the vulnerability within 7 days
+3. Keep you informed of progress
+4. Credit you in the fix (unless you prefer anonymity)
 
-- A description of the vulnerability
-- Steps to reproduce the issue
-- The potential impact
-- Any suggested fixes (optional)
+## Disclosure Policy
+
+- We follow coordinated disclosure
+- Fixes released before public disclosure
+- Credit given to reporters (with permission)
+- CVE requested for significant vulnerabilities
+
+## Security Best Practices for Contributors
+
+- Never commit secrets, API keys, or credentials
+- Use `.env` files (gitignored) for local configuration
+- Review dependencies for known vulnerabilities (`npm audit`, `pip-audit`, `uv pip audit`)
+- Follow principle of least privilege in code
+- Sanitize all user inputs
+- Use parameterized queries (no string interpolation in SQL)
+- Keep dependencies updated
+
+## Scope
+
+This policy covers all repositories under `github.com/sumitrao9`:
+- hound
+- zlibrary-mcp
+- clientflow
+- job-hunter-os
+- Arix
+- adblock-system
+- python-sdk
+- portfolio
+- And all other repositories
+
+## Contact
+
+Security contact: **sumitrao9991@gmail.com**
+
+PGP Key: Available on request
