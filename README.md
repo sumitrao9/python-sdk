@@ -112,6 +112,27 @@ We are passionate about supporting contributors of all levels of experience and 
 
 This project is licensed under the MIT License. See the [LICENSE](https://github.com/modelcontextprotocol/python-sdk/blob/main/LICENSE) file for details.
 
+---
+
+## Product Integration: AI & Automation Platform
+
+**python-sdk** is the **protocol implementation** in the AI & Automation Platform (4 repos):
+
+| Repo | Role |
+|---|---|
+| `hound` | Runtime: MCP tools, adaptive token budget, semantic diff, selector healing |
+| `crewAI` | Orchestration: crews, tools, task graphs that consume Hound tools |
+| **python-sdk** (this) | Protocol: clients, servers, transports, typing |
+| `zlibrary-mcp` | Reference server: search, acquisition, receipts, circuit breaker |
+
+**Integration surface:**
+- `crewai-tools` adapter exposing Hound's 7 MCP tools to crewAI crews
+- python-sdk compatibility matrix (SDK version × server version) from zlibrary-mcp conformance tests
+- Shared architecture diagram: protocol → runtime → orchestration → reference server
+- Demo notebook: "Build a research agent crew that browses, extracts, and cites"
+
+**Compatible versions:** `python-sdk@main` + `zlibrary-mcp@80154cb` (verified, 2179 tests pass)
+
 [pypi-badge]: https://img.shields.io/pypi/v/mcp.svg
 [pypi-url]: https://pypi.org/project/mcp/
 [mit-badge]: https://img.shields.io/pypi/l/mcp.svg
